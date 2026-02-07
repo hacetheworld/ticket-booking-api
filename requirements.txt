@@ -1,0 +1,70 @@
+
+
+
+
+
+
+Ticket booking system
+
+Core Requirement
+
+Users can:
+
+- View available seats
+- Book a seat
+- View their tickets
+- Cancel a ticket
+
+
+Seat Model
+id
+seatNumber
+status ("available" | "booked")
+
+
+tickets
+id
+userId
+seatId
+status ("active" | "cancelled")
+createdAt
+
+
+
+API Requirements
+
+
+GET /seats
+
+Response
+Return all seats where:
+status = available
+
+POST /tickets
+
+create123@ticket
+
+Body
+{
+  "seatId": 10
+}
+
+response:
+
+return ticket
+
+If seat already booked:
+
+400 error
+
+GET /tickets
+
+x-user-id header
+
+Return only that user's tickets.
+
+DELETE /tickets/:id
+
+mark ticket cancelled
+
+make seat available again
